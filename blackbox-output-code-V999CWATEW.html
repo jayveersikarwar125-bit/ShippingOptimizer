@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShipCharge - Image Optimizer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-shipping-fast"></i> ShipCharge<span>Optimizer</span>
+            </div>
+            <p>AI-Powered Image Enhancement for Meesho, Amazon, Flipkart & Shopsy</p>
+        </header>
+
+        <main>
+            <div class="upload-section">
+                <div class="card">
+                    <h3>1. Select Category</h3>
+                    <select id="category">
+                        <option value="Fashion">Fashion (Clothing/Shoes)</option>
+                        <option value="Electronics">Electronics</option>
+                        <option value="Home">Home & Kitchen</option>
+                        <option value="Beauty">Beauty & Health</option>
+                    </select>
+                </div>
+
+                <div class="card drop-zone" id="drop-zone">
+                    <h3>2. Upload Product Image</h3>
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <p>Drag & Drop or Click to Upload</p>
+                    <input type="file" id="file-input" accept="image/*" hidden>
+                    <button class="btn-upload" onclick="document.getElementById('file-input').click()">Choose Image</button>
+                </div>
+            </div>
+
+            <button id="process-btn" class="btn-primary" disabled>Optimize Images for Low Shipping</button>
+
+            <div id="loading" class="hidden">
+                <div class="spinner"></div>
+                <p>Analyzing image & reducing dimensional weight visuals...</p>
+            </div>
+
+            <div id="results" class="hidden">
+                <h2>Your Optimized Images (20+ Variations)</h2>
+                <p class="info-text">These high-quality, white-background images meet strict e-commerce guidelines.</p>
+                <div class="gallery" id="gallery">
+                    <!-- Images will appear here -->
+                </div>
+                <button class="btn-download-all" onclick="downloadAll()">Download All Images</button>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
